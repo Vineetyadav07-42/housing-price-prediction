@@ -1,16 +1,18 @@
 # California House Price Prediction
 
-An end-to-end machine learning project that predicts California house prices using **XGBoost**, with custom feature engineering, data preprocessing, FastAPI, Docker, CI/CD, and cloud deployment.
+An end-to-end machine learning project that predicts California house prices using **XGBoost**, with custom feature engineering, data preprocessing, FastAPI, Docker, CI/CD, and cloud deployment on Render.
 
 ## Live Demo
 
-The trained model is deployed as a REST API using FastAPI and Docker on **AWS EC2**.
+The trained model is deployed as a REST API using FastAPI and Docker on **Render**.
 
-**Live API:** http://13.234.69.92:8000
+**Live API:** https://housing-price-prediction-sb3n.onrender.com
 
-**Interactive API Documentation:** http://13.234.69.92:8000/docs
+**Interactive API Documentation:** https://housing-price-prediction-sb3n.onrender.com/docs
 
 The Swagger UI allows users to send house features and receive a predicted house value.
+
+> Note: The application is hosted on Render's free tier. The initial request may take longer after a period of inactivity.
 
 ---
 
@@ -41,9 +43,9 @@ FastAPI
   ↓
 Docker
   ↓
-CI/CD Pipeline
+Automated Deployment
   ↓
-AWS Deployment
+Render Cloud Hosting
 ```
 
 ---
@@ -60,15 +62,15 @@ median_house_value
 
 ### Input Features
 
-* `longitude`
-* `latitude`
-* `housing_median_age`
-* `total_rooms`
-* `total_bedrooms`
-* `population`
-* `households`
-* `median_income`
-* `ocean_proximity`
+- `longitude`
+- `latitude`
+- `housing_median_age`
+- `total_rooms`
+- `total_bedrooms`
+- `population`
+- `households`
+- `median_income`
+- `ocean_proximity`
 
 ---
 
@@ -84,19 +86,19 @@ src/FE.py
 
 ### Rooms per Household
 
-```text
+```python
 rooms_per_households = total_rooms / households
 ```
 
 ### Bedrooms-to-Room Ratio
 
-```text
+```python
 bedrooms_room_ratio = total_bedrooms / total_rooms
 ```
 
 ### Population per Household
 
-```text
+```python
 population_per_households = population / households
 ```
 
@@ -109,8 +111,6 @@ The custom `FeatureEngineering` transformer is integrated directly into the fina
 The preprocessing pipeline uses Scikit-learn's `ColumnTransformer`.
 
 ### Numerical Features
-
-Numerical features are processed using:
 
 1. `SimpleImputer(strategy="median")`
 2. `StandardScaler()`
@@ -130,12 +130,12 @@ The preprocessing steps are included inside the final pipeline so that the same 
 
 Multiple regression models were evaluated using cross-validation.
 
-| No. | Model                   |       CV RMSE |      CV R² |
-| --: | ----------------------- | ------------: | ---------: |
-|   1 | Linear Regression       |     68,276.93 |     0.6516 |
-|   2 | Decision Tree Regressor |     70,835.44 |     0.6244 |
-|   3 | Random Forest Regressor |     51,041.82 |     0.8050 |
-|   4 | **XGBoost Regressor**   | **48,128.46** | **0.8268** |
+| Model                   |       CV RMSE |      CV R² |
+|-------------------------|--------------:|-----------:|
+| Linear Regression       |     68,276.93 |     0.6516 |
+| Decision Tree Regressor |     70,835.44 |     0.6244 |
+| Random Forest Regressor |     51,041.82 |     0.8050 |
+| **XGBoost Regressor**   | **48,128.46** | **0.8268** |
 
 ### Final Model
 
@@ -182,8 +182,7 @@ Saving the entire pipeline ensures that feature engineering and preprocessing ar
 ## Project Structure
 
 ```text
-Housing_Project_Resume/
-
+housing-price-prediction/
 │
 ├── data/
 │   └── housing.csv
@@ -202,10 +201,6 @@ Housing_Project_Resume/
 │   ├── preprocessing_model.py
 │   └── training.py
 │
-├── .github/
-│   └── workflows/
-│       └── deploy.yml
-│
 ├── .dockerignore
 ├── .gitignore
 ├── Dockerfile
@@ -219,59 +214,60 @@ Housing_Project_Resume/
 
 ### Machine Learning
 
-* Python
-* Pandas
-* NumPy
-* Scikit-learn
-* XGBoost
-* LinearRegression
-* DecisionTreeRegressor
-* RandomForestRegressor
-* Joblib
-* GridSearchCV
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- XGBoost
+- Joblib
+- GridSearchCV
 
-### API
+### API Development
 
-* FastAPI
-* Pydantic
-* Uvicorn
+- FastAPI
+- Pydantic
+- Uvicorn
 
 ### Deployment & DevOps
 
-* Docker
-* Git
-* GitHub
-* GitHub Actions
-* CI/CD
-* AWS ECR
-* AWS EC2
+- Docker
+- Git
+- GitHub
+- Render
+- CI/CD
+- Automated Deployment
+
+### Previous Deployment Infrastructure
+
+- AWS EC2
+- AWS ECR
+- AWS Elastic IP
+- GitHub Actions
 
 ---
 
-# Running the Project Locally
+## Running the Project Locally
 
-## 1. Clone the Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Vineetyadav07-42/housing-price-prediction.git
 cd housing-price-prediction
 ```
 
-## 2. Create a Virtual Environment
-
-### Windows
+### 2. Create a Virtual Environment
 
 ```powershell
 python -m venv .venv
 ```
 
-Activate the environment:
+Activate the environment on Windows:
 
 ```powershell
 .venv\Scripts\activate
 ```
 
-## 3. Install Dependencies
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -279,7 +275,7 @@ pip install -r requirements.txt
 
 ---
 
-# Train the Model
+## Train the Model
 
 To train the model and generate the final pipeline:
 
@@ -295,7 +291,7 @@ models/final_pipeline.pkl
 
 ---
 
-# Run the FastAPI Application
+## Run the FastAPI Application
 
 Start the API:
 
@@ -317,7 +313,7 @@ http://127.0.0.1:8000/docs
 
 ---
 
-# Making Predictions
+## Making Predictions
 
 The prediction endpoint is:
 
@@ -353,19 +349,17 @@ The prediction depends on the trained model and input features.
 
 ---
 
-# Running with Docker
+## Running with Docker
 
-The application is containerized using Docker.
+The application is containerized using Docker to ensure consistent execution across local and cloud environments.
 
-## Build the Docker Image
-
-From the project root:
+### Build the Docker Image
 
 ```bash
 docker build -t housing-price-api .
 ```
 
-## Run the Container
+### Run the Container
 
 ```bash
 docker run -p 8000:8000 housing-price-api
@@ -383,138 +377,156 @@ Swagger documentation:
 http://localhost:8000/docs
 ```
 
+### Docker Configuration
+
+The Docker configuration includes:
+
+- Python 3.12 slim base image.
+- OpenMP runtime dependency for XGBoost.
+- Installation of required Python dependencies.
+- Dynamic port configuration using the `PORT` environment variable.
+- Thread limits for efficient resource utilization.
+- Containerized FastAPI application served using Uvicorn.
+
 ---
 
-# CI/CD Pipeline
+## CI/CD Pipeline
 
-The project uses **GitHub Actions** to automate the build and deployment process.
+The project uses Render's GitHub integration to automate the build and deployment process.
 
-The workflow configuration is located at:
-
-```text
-.github/workflows/deploy.yml
-```
-
-The CI/CD pipeline  automates the deployment workflow after changes are pushed to the GitHub repository.
-
-The deployment process includes:
+When changes are pushed to the `main` branch, Render automatically builds and deploys the updated Docker application.
 
 ```text
 Code Push to GitHub
         ↓
-GitHub Actions
+Render Auto-Deploy
         ↓
 Build Docker Image
         ↓
-Push Docker Image to AWS ECR
+Install Dependencies
         ↓
-Connect to AWS EC2
+Deploy Docker Container
         ↓
-Pull Updated Docker Image
+Start FastAPI Application
         ↓
-Stop/Replace Previous Container
-        ↓
-Run Updated Container
-        ↓
-Live FastAPI Application
+Live REST API
 ```
 
-This eliminates the need to manually perform the Docker build, ECR push, and EC2 deployment steps after every code change.
+This eliminates the need to manually build Docker images and redeploy the application after every code change.
 
 ---
 
-# Cloud Deployment
+## Cloud Deployment
 
-The application is deployed using **AWS ECR and AWS EC2**.
+The application is deployed as a Docker-based web service on **Render**.
 
-The deployment architecture is:
+### Deployment Architecture
 
 ```text
 GitHub Repository
-       ↓
-GitHub Actions CI/CD
-       ↓
+        ↓
+Render Automated Deployment
+        ↓
 Docker Build
-       ↓
-AWS ECR
-       ↓
-AWS EC2
-       ↓
+        ↓
+Render Web Service
+        ↓
 Docker Container
-       ↓
+        ↓
 FastAPI
-       ↓
+        ↓
 Saved XGBoost Pipeline
-       ↓
-Prediction
+        ↓
+House Price Prediction
 ```
 
-### AWS Components
+### Deployment Configuration
 
-* **AWS ECR** – Stores the Docker image.
-* **AWS EC2** – Hosts and runs the Docker container.
-* **GitHub Actions** – Automates the CI/CD deployment process.
+| Component          | Configuration                |
+|--------------------|------------------------------|
+| Cloud Platform     | Render                       |
+| Service Type       | Web Service                  |
+| Runtime            | Docker                       |
+| Deployment Branch  | main                         |
+| API Framework      | FastAPI                      |
+| Application Server | Uvicorn                      |
+| Port               | Dynamic environment variable |
+| Deployment Method  | GitHub Auto-Deploy           |
+| Hosting Plan       | Free                         |
 
 ### Live Application
 
-**API:** http://13.234.69.92:8000
+**API:** https://housing-price-prediction-sb3n.onrender.com
 
-**Swagger UI:** http://13.234.69.92:8000/docs
+**Swagger UI:** https://housing-price-prediction-sb3n.onrender.com/docs
 
-The application uses an **AWS Elastic IP** to provide a stable public IP address for the deployed API.
+The application is accessible through a public HTTPS endpoint provided by Render.
 
 ---
 
-# Key Machine Learning & Engineering Concepts
+## Deployment History
+
+The project was originally deployed on AWS using:
+
+- **AWS ECR** for storing Docker images.
+- **AWS EC2** for hosting the containerized application.
+- **AWS Elastic IP** for a stable public IP address.
+- **GitHub Actions** for automated CI/CD.
+
+The application was subsequently migrated to Render to reduce hosting costs and simplify deployment infrastructure.
+
+The migration retained the existing machine learning pipeline, FastAPI application, Docker containerization and automated deployment capabilities.
+
+---
+
+## Key Machine Learning & Engineering Concepts
 
 This project demonstrates practical knowledge of:
 
-* Exploratory Data Analysis
-* Regression
-* Feature Engineering
-* Missing Value Imputation
-* Feature Scaling
-* One-Hot Encoding
-* Scikit-learn Pipelines
-* Column Transformers
-* Cross-Validation
-* Hyperparameter Tuning
-* XGBoost
-* LinearRegression
-* RandomForestRegressor
-* DecisionTreeRegressor
-* GridSearchCV
-* Model Evaluation
-* Model Serialization with Joblib
-* REST API Development
-* Pydantic Data Validation
-* Docker Containerization
-* CI/CD
-* GitHub Actions
-* AWS ECR
-* AWS EC2
-* Elastic IP
-* Cloud Deployment
-* Git & GitHub
+- Exploratory Data Analysis
+- Regression
+- Feature Engineering
+- Missing Value Imputation
+- Feature Scaling
+- One-Hot Encoding
+- Scikit-learn Pipelines
+- Column Transformers
+- Cross-Validation
+- Hyperparameter Tuning
+- XGBoost
+- Linear Regression
+- Random Forest Regressor
+- Decision Tree Regressor
+- GridSearchCV
+- Model Evaluation
+- Model Serialization with Joblib
+- REST API Development
+- Pydantic Data Validation
+- Docker Containerization
+- CI/CD
+- Automated Cloud Deployment
+- Cloud Infrastructure Migration
+- AWS EC2 and ECR
+- GitHub Actions
+- Render
+- Git & GitHub
 
 ---
 
-# Future Improvements
+## Future Improvements
 
-Potential improvements include:
-
-* Add automated unit and integration tests
-* Add API logging
-* Add model monitoring
-* Add data validation
-* Add model versioning
-* Add authentication
-* Build a web-based frontend
-* Improve cloud infrastructure and scalability
+- Add automated unit and integration tests.
+- Add API logging.
+- Add model monitoring.
+- Add data validation.
+- Add model versioning.
+- Add authentication.
+- Build an interactive web-based frontend.
+- Improve cloud infrastructure and scalability.
 
 ---
 
-# Author
+## Author
 
 **Vineet Yadav**
 
